@@ -9,11 +9,10 @@ export async function getWeather(location) {
 
         let processedResponse = await response.json();
         let temperature = processedResponse.currentConditions.temp;
-        let condition = processedResponse.currentConditions.conditions;
         let address = processedResponse.resolvedAddress.toUpperCase();
         let icon = processedResponse.currentConditions.icon;
 
-        return { address, temperature, condition, icon };
+        return { address, temperature, icon };
     } catch(err) {
         console.log(err);
     }
