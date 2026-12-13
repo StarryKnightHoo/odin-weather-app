@@ -129,3 +129,7 @@ form {
 .location-name {
     font-size: 30px;
 }
+
+input:invalid {
+    border: 1px red solid;
+}
