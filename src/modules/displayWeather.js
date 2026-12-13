@@ -10,9 +10,18 @@ export function displayWeather(weather) {
     let nameDiv = document.querySelector(".location-name");
     let iconDiv = document.querySelector(".weather-icon");
     let tempDiv = document.querySelector(".temperature");
+    let toggleButton = document.querySelector(".toggle");
+    let conditionDiv = document.querySelector(".condition");
 
     nameDiv.textContent = weather.address;
-    tempDiv.textContent = weather.temperature;
+    conditionDiv.textContent = weather.condition;
+
+    if (!toggleButton.classList.contains("celsius")) {
+        let temp = (weather.temperature - 32) * (5/9);
+        tempDiv.textContent = temp;
+    } else {
+        tempDiv.textContent = weather.temperature;
+    }
     
     if (weather.icon == "clear-day") {
         iconDiv.setAttribute("src", clearDay);
